@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #0b061d;
+  --surface-hud: rgba(18, 12, 38, 0.8);
+  --surface-hud-hover: rgba(42, 28, 82, 0.9);
+  --surface-hud-active: rgba(118, 84, 198, 0.85);
+  --border-hud: rgba(226, 212, 255, 0.24);
+  --text-primary: #f6f2ff;
+  --text-secondary: #cfc2ec;
+  --accent-gold: #ffd97d;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--bg-void);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow {
+    animation: none;
+  }
+}
+
+.petopia-surface {
+  background-color: var(--surface-hud);
+  border: 1px solid var(--border-hud);
+}
+
+.petopia-btn {
+  background-color: var(--surface-hud);
+  border: 1px solid var(--border-hud);
+  color: var(--text-primary);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.petopia-btn:hover {
+  background-color: var(--surface-hud-hover);
+  border-color: rgba(235, 224, 255, 0.45);
+  transform: translateY(-2px);
+}
+
+.petopia-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.petopia-btn:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+.petopia-btn-active {
+  background-color: var(--surface-hud-active);
+  border-color: rgba(242, 232, 255, 0.72);
+  box-shadow: 0 0 18px rgba(168, 128, 255, 0.42);
+}
+
+.title-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, #e4cbff 58%, #a9caff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 18px rgba(154, 108, 255, 0.55));
+}
+
+.hud-text-shadow {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85), 0 0 24px rgba(0, 0, 0, 0.65);
+}

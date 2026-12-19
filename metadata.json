@@ -1,0 +1,6 @@
+{
+  "name": "PETOPIA 3D",
+  "description": "An enchanted 3D virtual pet adventure with four cartoon pets in magical worlds. Feed, bathe, play fetch, pop magic orbs, and explore with generative per-pet music.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
